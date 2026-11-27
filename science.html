@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aara Knowledge Hub - Science</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#e0f5ff,#eeeaff,#f4faff);
+    color: #173b5c;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #174f87;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    border: none;
+    padding: 11px 17px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.home-btn {
+    background: white;
+    color: #174f87;
+}
+
+.lang-btn {
+    background: #174f87;
+    color: white;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+.hero {
+    text-align: center;
+    padding: 40px 20px 25px;
+    animation: fade 1s ease;
+}
+
+.hero-icon {
+    font-size: 65px;
+    animation: float 3s infinite ease-in-out;
+}
+
+.hero h1 {
+    font-size: clamp(35px,5vw,52px);
+    color: #164b83;
+    margin: 12px 0;
+}
+
+.hero p {
+    color: #627b92;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+    text-align: center;
+    margin: 25px 15px 30px;
+    font-size: 27px;
+    color: #174b78;
+}
+
+.cards {
+    width: 88%;
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+    padding-bottom: 45px;
+}
+
+.card {
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(35,75,120,.12);
+    transition: .35s;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 32px rgba(35,75,120,.2);
+    border-color: #a8d8ff;
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    text-align: center;
+    padding: 20px 13px 23px;
+}
+
+.card-content h2 {
+    color: #174f87;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    color: #657b91;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.open {
+    display: inline-block;
+    margin-top: 14px;
+    background: #e5f3ff;
+    color: #1762a0;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Detail section */
+.details {
+    display: none;
+    width: 88%;
+    max-width: 850px;
+    margin: 0 auto 45px;
+    background: white;
+    padding: 28px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(35,75,120,.12);
+    animation: fade .4s ease;
+}
+
+.details h2 {
+    color: #174f87;
+    margin-bottom: 14px;
+}
+
+.details p {
+    line-height: 1.8;
+    color: #526b84;
+    font-size: 16px;
+}
+
+.close-btn {
+    margin-top: 20px;
+    background: #174f87;
+    color: white;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    background: rgba(255,255,255,.65);
+    color: #60778d;
+    font-size: 14px;
+}
+
+@media(max-width:800px) {
+    .cards {
+        grid-template-columns: repeat(2,1fr);
+        width: 92%;
+        gap: 16px;
+    }
+
+    .card img {
+        height: 150px;
+    }
+}
+
+@media(max-width:480px) {
+    header {
+        padding: 16px 5%;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .buttons button {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+    }
+
+    .details {
+        width: 92%;
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">📚 Aara Knowledge Hub</div>
+
+    <div class="buttons">
+        <button class="home-btn" onclick="location.href='index.html'" id="homeBtn">← Home</button>
+        <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">தமிழ்</button>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-icon">🔬</div>
+    <h1 id="mainTitle">Science</h1>
+    <p id="subtitle">
+        Explore the Wonders of Science!<br>
+        Discover How Our World Works.
+    </p>
+</section>
+
+<h2 class="section-title" id="sectionTitle">Explore Science Topics</h2>
+
+<section class="cards">
+
+    <div class="card" onclick="showTopic('space')">
+        <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=700" alt="Space">
+        <div class="card-content">
+            <h2 data-ta="விண்வெளி 🚀" data-en="Space 🚀">Space 🚀</h2>
+            <p data-ta="கிரகங்கள், நட்சத்திரங்கள் மற்றும் பிரபஞ்சம்."
+            data-en="Explore planets, stars and the universe.">Explore planets, stars and the universe.</p>
+            <span class="open" data-ta="திறக்க →" data-en="Explore →">Explore →</span>
+        </div>
+    </div>
+
+    <div class="card" onclick="showTopic('human')">
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=700" alt="Human Body">
+        <div class="card-content">
+            <h2 data-ta="மனித உடல் 🫀" data-en="Human Body 🫀">Human Body 🫀</h2>
+            <p data-ta="உடல் உறுப்புகள் மற்றும் அவற்றின் செயல்பாடுகள்."
+            data-en="Learn about body parts and how they work.">Learn about body parts and how they work.</p>
+            <span class="open" data-ta="திறக்க →" data-en="Explore →">Explore →</span>
+        </div>
+    </div>
+
+    <div class="card" onclick="showTopic('animals')">
+        <img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=700" alt="Animals">
+        <div class="card-content">
+            <h2 data-ta="விலங்குகள் 🐘" data-en="Animals 🐘">Animals 🐘</h2>
+            <p data-ta="விலங்குகளின் உலகம் மற்றும் அவற்றின் வாழ்க்கை."
+            data-en="Discover animals and their amazing lives.">Discover animals and their amazing lives.</p>
+            <span class="open" data-ta="திறக்க →" data-en="Explore →">Explore →</span>
+        </div>
+    </div>
+
+    <div class="card" onclick="showTopic('plants')">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=700" alt="Plants">
+        <div class="card-content">
+            <h2 data-ta="தாவரங்கள் 🌱" data-en="Plants 🌱">Plants 🌱</h2>
+            <p data-ta="தாவரங்களின் வளர்ச்சி மற்றும் இயற்கை."
+            data-en="Learn how plants grow and survive.">Learn how plants grow and survive.</p>
+            <span class="open" data-ta="திறக்க →" data-en="Explore →">Explore →</span>
+        </div>
+    </div>
+
+    <div class="card" onclick="showTopic('physics')">
+        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=700" alt="Physics">
+        <div class="card-content">
+            <h2 data-ta="இயற்பியல் ⚡" data-en="Physics ⚡">Physics ⚡</h2>
+            <p data-ta="ஒளி, ஒலி, மின்சாரம் மற்றும் இயக்கம்."
+            data-en="Discover light, sound, electricity and motion.">Discover light, sound, electricity and motion.</p>
+            <span class="open" data-ta="திறக்க →" data-en="Explore →">Explore →</span>
+        </div>
+    </div>
+
+    <div class="card" onclick="showTopic('chemistry')">
+        <img src="https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=700" alt="Chemistry">
+        <div class="card-content">
+            <h2 data-ta="வேதியியல் 🧪" data-en="Chemistry 🧪">Chemistry 🧪</h2>
+            <p data-ta="பொருட்கள், மூலக்கூறுகள் மற்றும் வேதியியல்."
+            data-en="Explore materials, molecules and chemistry.">Explore materials, molecules and chemistry.</p>
+            <span class="open" data-ta="திறக்க →" data-en="Explore →">Explore →</span>
+        </div>
+    </div>
+
+</section>
+
+<section class="details" id="details">
+    <h2 id="detailTitle"></h2>
+    <p id="detailText"></p>
+    <button class="close-btn" onclick="closeTopic()" id="closeBtn">← Back</button>
+</section>
+
+<footer>
+    © 2026 Aara Knowledge Hub |
+    <span id="footerText">Discover • Learn • Explore</span>
+</footer>
+
+<script>
+let isTamil = false;
+
+const topics = {
+    space: {
+        title: "Space",
+        tamil: "விண்வெளி",
+        en: "Space is the vast area beyond Earth's atmosphere. It contains stars, planets, moons and galaxies. Our solar system has eight planets that orbit the Sun.",
+        ta: "விண்வெளி என்பது பூமியின் வளிமண்டலத்திற்கு அப்பால் உள்ள பரந்த பகுதி. இதில் நட்சத்திரங்கள், கோள்கள், நிலவுகள் மற்றும் விண்மீன் திரள்கள் உள்ளன. நமது சூரியக் குடும்பத்தில் சூரியனைச் சுற்றி எட்டு கோள்கள் உள்ளன."
+    },
+    human: {
+        title: "Human Body",
+        tamil: "மனித உடல்",
+        en: "The human body has many organs that work together. The heart pumps blood, the lungs help us breathe and the brain controls many body activities.",
+        ta: "மனித உடலில் பல உறுப்புகள் ஒன்றாகச் செயல்படுகின்றன. இதயம் இரத்தத்தைச் செலுத்துகிறது, நுரையீரல் சுவாசிக்க உதவுகிறது, மூளை உடலின் பல செயல்பாடுகளைக் கட்டுப்படுத்துகிறது."
+    },
+    animals: {
+        title: "Animals",
+        tamil: "விலங்குகள்",
+        en: "Animals live in different habitats such as forests, oceans, grasslands and deserts. Different animals have special features that help them survive in their habitats.",
+        ta: "விலங்குகள் காடுகள், கடல்கள், புல்வெளிகள் மற்றும் பாலைவனங்கள் போன்ற பல்வேறு வாழிடங்களில் வாழ்கின்றன. ஒவ்வொரு விலங்குக்கும் அதன் வாழிடத்தில் வாழ உதவும் தனித்துவமான பண்புகள் உள்ளன."
+    },
+    plants: {
+        title: "Plants",
+        tamil: "தாவரங்கள்",
+        en: "Plants are living organisms. Most green plants use sunlight, water and carbon dioxide to make their food through a process called photosynthesis.",
+        ta: "தாவரங்கள் உயிருள்ள உயிரினங்கள். பெரும்பாலான பச்சைத் தாவரங்கள் சூரிய ஒளி, நீர் மற்றும் கார்பன் டை ஆக்சைடைப் பயன்படுத்தி ஒளிச்சேர்க்கை மூலம் உணவைத் தயாரிக்கின்றன."
+    },
+    physics: {
+        title: "Physics",
+        tamil: "இயற்பியல்",
+        en: "Physics is the study of matter, energy, force and motion. It helps us understand everyday things such as light, sound, electricity and movement.",
+        ta: "இயற்பியல் என்பது பொருள், ஆற்றல், விசை மற்றும் இயக்கம் பற்றிய அறிவியல். ஒளி, ஒலி, மின்சாரம் மற்றும் இயக்கம் போன்ற அன்றாட நிகழ்வுகளைப் புரிந்துகொள்ள இது உதவுகிறது."
+    },
+    chemistry: {
+        title: "Chemistry",
+        tamil: "வேதியியல்",
+        en: "Chemistry is the study of matter and how substances change. It helps explain materials, water, air and many changes we see around us.",
+        ta: "வேதியியல் என்பது பொருட்கள் மற்றும் அவற்றில் ஏற்படும் மாற்றங்களைப் பற்றிய அறிவியல். பொருட்கள், நீர், காற்று மற்றும் நம்மைச் சுற்றி நிகழும் பல மாற்றங்களைப் புரிந்துகொள்ள இது உதவுகிறது."
+    }
+};
+
+function showTopic(key) {
+    const topic = topics[key];
+
+    document.getElementById("detailTitle").textContent =
+        isTamil ? topic.tamil : topic.title;
+
+    document.getElementById("detailText").textContent =
+        isTamil ? topic.ta : topic.en;
+
+    const section = document.getElementById("details");
+    section.style.display = "block";
+
+    section.scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+function closeTopic() {
+    document.getElementById("details").style.display = "none";
+}
+
+function toggleLanguage() {
+    isTamil = !isTamil;
+
+    document.querySelectorAll("[data-ta]").forEach(element => {
+        element.textContent = isTamil
+            ? element.getAttribute("data-ta")
+            : element.getAttribute("data-en");
+    });
+
+    document.getElementById("langBtn").textContent =
+        isTamil ? "English" : "தமிழ்";
+
+    document.getElementById("mainTitle").textContent =
+        isTamil ? "அறிவியல்" : "Science";
+
+    document.getElementById("subtitle").innerHTML =
+        isTamil
+        ? "அறிவியலின் அதிசயங்களை ஆராயுங்கள்!<br>நமது உலகம் எவ்வாறு செயல்படுகிறது என்பதை அறியுங்கள்."
+        : "Explore the Wonders of Science!<br>Discover How Our World Works.";
+
+    document.getElementById("sectionTitle").textContent =
+        isTamil ? "அறிவியல் தலைப்புகள்" : "Explore Science Topics";
+
+    document.getElementById("homeBtn").textContent =
+        isTamil ? "← முகப்பு" : "← Home";
+
+    document.getElementById("closeBtn").textContent =
+        isTamil ? "← திரும்பிச் செல்" : "← Back";
+
+    document.getElementById("footerText").textContent =
+        isTamil ? "கண்டறிவோம் • கற்போம் • ஆராய்வோம்" : "Discover • Learn • Explore";
+
+    const selectedTitle = document.getElementById("detailTitle").textContent;
+
+    if (document.getElementById("details").style.display === "block") {
+        const selected = Object.values(topics).find(t =>
+            t.title === selectedTitle || t.tamil === selectedTitle
+        );
+
+        if (selected) {
+            document.getElementById("detailTitle").textContent =
+                isTamil ? selected.tamil : selected.title;
+
+            document.getElementById("detailText").textContent =
+                isTamil ? selected.ta : selected.en;
+        }
+    }
+}
+</script>
+
+</body>
+</html>
