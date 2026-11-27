@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aara Knowledge Hub - General Knowledge</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e0f5ff, #eeeaff, #f4faff);
+    color: #183957;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #174f87;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.header-buttons button {
+    border: none;
+    padding: 11px 17px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.home-btn {
+    background: #ffffff;
+    color: #174f87;
+}
+
+.language-btn {
+    background: #174f87;
+    color: white;
+}
+
+.header-buttons button:hover {
+    transform: translateY(-3px);
+}
+
+/* Hero */
+.hero {
+    text-align: center;
+    padding: 45px 20px 25px;
+    animation: fadeIn 1s ease;
+}
+
+.hero-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    color: #164b83;
+    margin-bottom: 14px;
+}
+
+.hero p {
+    font-size: 17px;
+    color: #5d7188;
+    line-height: 1.7;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section title */
+.section-title {
+    text-align: center;
+    font-size: 27px;
+    color: #174b78;
+    margin: 25px 15px 30px;
+}
+
+/* Cards */
+.cards {
+    width: 88%;
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding-bottom: 55px;
+}
+
+.card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(35,75,120,0.12);
+    transition: 0.35s;
+    border: 1px solid #ffffff;
+}
+
+.card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 16px 32px rgba(35,75,120,0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    text-align: center;
+    padding: 20px 13px 24px;
+}
+
+.card-content h2 {
+    font-size: 21px;
+    color: #174f87;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    color: #657b91;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.open-label {
+    display: inline-block;
+    margin-top: 14px;
+    background: #e5f3ff;
+    color: #1762a0;
+    padding: 8px 17px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 22px;
+    background: rgba(255,255,255,0.65);
+    color: #60778d;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+        width: 92%;
+        gap: 16px;
+    }
+
+    .card img {
+        height: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 16px 5%;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .header-buttons button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+    }
+
+    .hero {
+        padding-top: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">📚 Aara Knowledge Hub</div>
+
+    <div class="header-buttons">
+        <button class="home-btn" onclick="location.href='index.html'" id="homeBtn">
+            ← Home
+        </button>
+
+        <button class="language-btn" onclick="toggleLanguage()" id="langBtn">
+            தமிழ்
+        </button>
+    </div>
+</header>
+
+<section class="hero">
+
+    <div class="hero-icon">🌍</div>
+
+    <h1 id="mainTitle">General Knowledge</h1>
+
+    <p id="mainSubtitle">
+        Discover the World Around You!<br>
+        Learn Something New Every Day.
+    </p>
+
+</section>
+
+<h2 class="section-title" id="sectionTitle">
+    Explore General Knowledge
+</h2>
+
+<section class="cards">
+
+    <!-- India -->
+    <a href="india.html" class="card">
+        <img
+        src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=700"
+        alt="India">
+        <div class="card-content">
+            <h2 data-ta="இந்தியா 🇮🇳" data-en="India 🇮🇳">India 🇮🇳</h2>
+            <p data-ta="இந்தியாவின் மாநிலங்கள், கலாச்சாரம் மற்றும் சிறப்புகளை அறியுங்கள்."
+            data-en="Explore India's states, culture and interesting facts.">
+            Explore India's states, culture and interesting facts.
+            </p>
+            <span class="open-label" data-ta="மேலும் அறிய →" data-en="Explore →">Explore →</span>
+        </div>
+    </a>
+
+    <!-- World -->
+    <a href="world.html" class="card">
+        <img
+        src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=700"
+        alt="World">
+        <div class="card-content">
+            <h2 data-ta="உலகம் 🌎" data-en="World 🌎">World 🌎</h2>
+            <p data-ta="நாடுகள், தலைநகரங்கள் மற்றும் உலகின் சுவாரஸ்யமான தகவல்கள்."
+            data-en="Discover countries, capitals and world facts.">
+            Discover countries, capitals and world facts.
+            </p>
+            <span class="open-label" data-ta="மேலும் அறிய →" data-en="Explore →">Explore →</span>
+        </div>
+    </a>
+
+    <!-- Science -->
+    <a href="science-facts.html" class="card">
+        <img
+        src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=700"
+        alt="Science">
+        <div class="card-content">
+            <h2 data-ta="அறிவியல் 🔬" data-en="Science 🔬">Science 🔬</h2>
+            <p data-ta="அறிவியல் கண்டுபிடிப்புகள் மற்றும் ஆச்சரியமான உண்மைகள்."
+            data-en="Discover scientific discoveries and amazing facts.">
+            Discover scientific discoveries and amazing facts.
+            </p>
+            <span class="open-label" data-ta="மேலும் அறிய →" data-en="Explore →">Explore →</span>
+        </div>
+    </a>
+
+    <!-- Nature -->
+    <a href="nature.html" class="card">
+        <img
+        src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700"
+        alt="Nature">
+        <div class="card-content">
+            <h2 data-ta="இயற்கை 🌳" data-en="Nature 🌳">Nature 🌳</h2>
+            <p data-ta="விலங்குகள், தாவரங்கள் மற்றும் இயற்கை உலகம்."
+            data-en="Explore animals, plants and the natural world.">
+            Explore animals, plants and the natural world.
+            </p>
+            <span class="open-label" data-ta="மேலும் அறிய →" data-en="Explore →">Explore →</span>
+        </div>
+    </a>
+
+    <!-- Inventions -->
+    <a href="inventions.html" class="card">
+        <img
+        src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=700"
+        alt="Technology">
+        <div class="card-content">
+            <h2 data-ta="கண்டுபிடிப்புகள் 💡" data-en="Inventions 💡">Inventions 💡</h2>
+            <p data-ta="உலகை மாற்றிய கண்டுபிடிப்புகள் மற்றும் கண்டுபிடிப்பாளர்கள்."
+            data-en="Learn about inventions and the people behind them.">
+            Learn about inventions and the people behind them.
+            </p>
+            <span class="open-label" data-ta="மேலும் அறிய →" data-en="Explore →">Explore →</span>
+        </div>
+    </a>
+
+    <!-- Space -->
+    <a href="space.html" class="card">
+        <img
+        src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=700"
+        alt="Space">
+        <div class="card-content">
+            <h2 data-ta="விண்வெளி 🚀" data-en="Space 🚀">Space 🚀</h2>
+            <p data-ta="கிரகங்கள், நட்சத்திரங்கள் மற்றும் விண்வெளி ரகசியங்கள்."
+            data-en="Explore planets, stars and space discoveries.">
+            Explore planets, stars and space discoveries.
+            </p>
+            <span class="open-label" data-ta="மேலும் அறிய →" data-en="Explore →">Explore →</span>
+        </div>
+    </a>
+
+</section>
+
+<footer>
+    © 2026 Aara Knowledge Hub |
+    <span id="footerText">Knowledge for Everyone</span>
+</footer>
+
+<script>
+
+let isTamil = false;
+
+function toggleLanguage() {
+
+    isTamil = !isTamil;
+
+    document.querySelectorAll("[data-ta]").forEach(element => {
+
+        element.textContent = isTamil
+            ? element.getAttribute("data-ta")
+            : element.getAttribute("data-en");
+
+    });
+
+    document.getElementById("langBtn").textContent =
+        isTamil ? "English" : "தமிழ்";
+
+    document.getElementById("mainTitle").textContent =
+        isTamil ? "பொது அறிவு" : "General Knowledge";
+
+    document.getElementById("mainSubtitle").innerHTML =
+        isTamil
+        ? "உங்களைச் சுற்றியுள்ள உலகத்தை அறிந்துகொள்ளுங்கள்!<br>தினமும் புதிதாக ஒன்றைக் கற்றுக்கொள்ளுங்கள்."
+        : "Discover the World Around You!<br>Learn Something New Every Day.";
+
+    document.getElementById("sectionTitle").textContent =
+        isTamil ? "பொது அறிவுப் பிரிவுகள்" : "Explore General Knowledge";
+
+    document.getElementById("homeBtn").textContent =
+        isTamil ? "← முகப்பு" : "← Home";
+
+    document.getElementById("footerText").textContent =
+        isTamil ? "அனைவருக்கும் அறிவு" : "Knowledge for Everyone";
+}
+
+</script>
+
+</body>
+</html>
